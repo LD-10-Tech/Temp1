@@ -64,6 +64,7 @@ class Temperatures1
 					maxT[week] = t[week][measurement];
 				}
 				sumT[week] += t[week][measurement];
+				avgT[week]=sumT[week]/nofMeasurementsPerWeek;
 			}
 		}
 		// show the least, greatest and average temperatures
@@ -91,7 +92,7 @@ class Temperatures1
 		double sumTemp = sumT[1];
 		double avgTemp = avgT[1];
 		// add code here
-		for(int week= 1; week<= nofWeeks; week++)
+		for(int week= 2; week<= nofWeeks; week++)
 		{
 			if(minT[week] < minTemp)
 			{
@@ -102,12 +103,14 @@ class Temperatures1
 				maxTemp = maxT[week];
 			}
 			sumTemp += sumT[week];
+			
 		}
 		//show the least, greatest and average temperature for the whole period
 		out.println("the least, greatest and average temperature" + " - whole period");
 		out.println(minTemp + "\n" + maxTemp);
-		avgTemp = sumTemp /  nofWeeks;
+		avgTemp = sumTemp /  (nofWeeks*nofMeasurementsPerWeek);
 		out.println(avgTemp);
 		
 	}
+
 }
